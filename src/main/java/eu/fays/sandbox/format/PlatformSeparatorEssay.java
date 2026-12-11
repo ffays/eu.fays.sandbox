@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.Stream;
 
+@SuppressWarnings("nls")
 public class PlatformSeparatorEssay {
 	public static void main(String[] args) {
 		System.out.println("Locale: " + Locale.getDefault());
@@ -21,7 +22,6 @@ public class PlatformSeparatorEssay {
 		System.out.println("Excel Formula Separator: " + getExcelFormulaSeparator());
 	}
 
-	@SuppressWarnings("nls")
 	public static char getPlatformDecimalSeparator() {
 		if (PLATFORM_DECIMAL_SEPARATOR == '\u0000') {
 			PLATFORM_DECIMAL_SEPARATOR = new DecimalFormatSymbols().getDecimalSeparator();
@@ -37,7 +37,6 @@ public class PlatformSeparatorEssay {
 		return PLATFORM_DECIMAL_SEPARATOR;
 	}
 
-	@SuppressWarnings("nls")
 	public static char getPlatformListSeparator() {
 		if (PLATFORM_LIST_SEPARATOR == '\u0000') {
 			PLATFORM_LIST_SEPARATOR = ',';
@@ -55,7 +54,6 @@ public class PlatformSeparatorEssay {
 		return PLATFORM_LIST_SEPARATOR;
 	}
 
-	@SuppressWarnings("nls")
 	public static char getExcelFormulaSeparator() {
 		char result = ',';
 		if (isWindows()) {
